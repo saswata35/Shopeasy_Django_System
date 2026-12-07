@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Products - ShopEasy</title>
+</head>
+<body>
+  <h1>Products</h1>
+  <ul>
+    {% for p in products %}
+      <li>
+        <a href="{% url 'products:product-detail-html' pk=p.pk %}">{{ p.name }}</a>
+        — ${{ p.price }}
+      </li>
+    {% empty %}
+      <li>No products available.</li>
+    {% endfor %}
+  </ul>
+</body>
+</html>
