@@ -195,7 +195,7 @@ Base URL: `http://127.0.0.1:8000`
 
 * **`templates/base.html`**: Provides the responsive navigation bar and exposes `{% block extra_css %}` and `{% block extra_js %}` so each module loads only its required styles and scripts.
 * **`static/css/`**:
-  * `style.css` — Global design tokens (`--se-*` CSS variables), navbar styling, cards, buttons, and focus states.
+  * `styles.css` — Global design tokens (`--se-*` CSS variables), navbar styling, cards, buttons, and focus states.
   * `products.css` — Catalog hero banner, hover-elevated product cards, category chips, stock badges, and JSON output terminal.
   * `orders.css` — Quick-create card, filter pills, table headers, status dot pills, and live JSON inspector panel.
   * `accounts.css` — Auth form cards, dark gradient profile banner, user metadata rows, and session JSON box.
