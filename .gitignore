@@ -1,6 +1,11 @@
-﻿__pycache__/
+﻿# Ignores virtual environments, caches, SQLite database, and local secrets.
+__pycache__/
 *.py[cod]
-*.sqlite3
+*$py.class
+*db.sqlite3
 .env
 venv/
 .venv/
+env/
+.idea/
+.vscode/

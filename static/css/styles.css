@@ -1,0 +1,76 @@
+/* Shared visual tokens, navbar polish, cards, buttons, and footer styling for ShopEasy. */
+:root {
+  --se-bg: #f8fafc;
+  --se-surface: #ffffff;
+  --se-ink: #0f172a;
+  --se-muted: #64748b;
+  --se-border: #e2e8f0;
+  --se-accent: #2563eb;
+  --se-accent-dark: #1d4ed8;
+  --se-radius: 0.85rem;
+  --se-shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+  --se-shadow-md: 0 10px 25px rgba(15, 23, 42, 0.08);
+}
+
+body {
+  background-color: var(--se-bg);
+  color: var(--se-ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.55;
+  min-height: 100vh;
+}
+
+.brand-badge {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  padding: 0.25rem 0.65rem;
+  border-radius: 0.55rem;
+  background: linear-gradient(135deg, #2563eb, #0ea5e9);
+  color: #ffffff !important;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}
+
+.navbar {
+  backdrop-filter: blur(8px);
+}
+
+.navbar .nav-link {
+  font-weight: 500;
+  border-radius: 0.5rem;
+  padding: 0.45rem 0.75rem;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link:focus {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.card {
+  border-radius: var(--se-radius);
+  border-color: var(--se-border);
+  box-shadow: var(--se-shadow-sm);
+}
+
+.btn {
+  border-radius: 0.55rem;
+  font-weight: 500;
+  transition: transform 0.14s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.form-control,
+.form-select {
+  border-radius: 0.55rem;
+  border-color: #cbd5e1;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--se-accent);
+  box-shadow: 0 0 0 0.2rem rgba(37, 99, 235, 0.16);
+}

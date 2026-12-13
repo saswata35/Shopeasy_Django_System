@@ -1,0 +1,139 @@
+﻿{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Orders - ShopEasy{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'css/orders.css' %}" />
+{% endblock %}
+
+{% block content %}
+<form class="d-none">{% csrf_token %}</form>
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+  <div>
+    <h1 class="h3 mb-1">ShopEasy Orders</h1>
+    <p class="text-muted mb-0">Create orders, view details or statuses, inspect JSON, or cancel/delete orders.</p>
+  </div>
+  <div class="d-flex gap-2">
+    <a href="{{ products_url }}" class="btn btn-outline-secondary">Back to Products</a>
+  </div>
+</div>
+
+<div class="card shadow-sm mb-4">
+  <div class="card-body">
+    <h2 class="h6 card-title mb-3">Quick Create Order</h2>
+    <form id="create-order-form" method="post" action="{% url 'orders:create_order' %}" class="row g-2 align-items-end">
+      {% csrf_token %}
+      <div class="col-md-3">
+        <label for="order-customer" class="form-label small mb-1">Customer</label>
+        <input id="order-customer" type="text" name="customer" class="form-control form-control-sm" placeholder="Customer name" />
+      </div>
+      <div class="col-md-4">
+        <label for="order-item" class="form-label small mb-1">Item</label>
+        <input id="order-item" type="text" name="item" class="form-control form-control-sm" placeholder="Product name" />
+      </div>
+      <div class="col-6 col-md-2">
+        <label for="order-qty" class="form-label small mb-1">Qty</label>
+        <input id="order-qty" type="number" name="quantity" min="1" value="1" class="form-control form-control-sm" />
+      </div>
+      <div class="col-6 col-md-2">
+        <label for="order-price" class="form-label small mb-1">Unit Price</label>
+        <input id="order-price" type="number" name="price" step="0.01" min="0" value="4.50" class="form-control form-control-sm" />
+      </div>
+      <div class="col-12 col-md-1 d-grid">
+        <button type="submit" class="btn btn-sm btn-primary">Add</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="mb-3 d-flex flex-wrap gap-2">
+  {% for label in status_options %}
+    <a
+      href="?status={{ label }}"
+      class="btn btn-sm {% if status_filter == label %}btn-dark{% else %}btn-outline-dark{% endif %}"
+    >
+      {{ label }}
+    </a>
+  {% endfor %}
+</div>
+
+<div class="card shadow-sm order-table-card mb-4">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>Order #</th>
+          <th>Customer</th>
+          <th>Item</th>
+          <th>Qty</th>
+          <th>Total</th>
+          <th>Status</th>
+          <th class="text-end">Actions</th>
+        </tr>
+      </thead>
+      <tbody id="orders-tbody">
+        {% for o in orders %}
+          <tr>
+            <td class="fw-semibold">#{{ o.id }}</td>
+            <td>{{ o.customer }}</td>
+            <td>{{ o.item }}</td>
+            <td>{{ o.quantity }}</td>
+            <td>${{ o.total|floatformat:2 }}</td>
+            <td>
+              <span class="badge order-status-pill js-status-badge {% if o.status == 'Delivered' %}text-bg-success{% elif o.status == 'Pending' %}text-bg-warning{% elif o.status == 'Cancelled' %}text-bg-danger{% else %}text-bg-primary{% endif %}">
+                {{ o.status }}
+              </span>
+            </td>
+            <td class="text-end">
+              <a
+                href="{% url 'orders:order_detail' o.id %}"
+                class="btn btn-sm btn-outline-primary"
+              >
+                Detail
+              </a>
+              <button
+                type="button"
+                class="btn btn-sm btn-outline-secondary js-order-json"
+                data-url="{% url 'orders:order_json' o.id %}"
+              >
+                JSON
+              </button>
+              <button
+                type="button"
+                class="btn btn-sm btn-outline-warning js-cancel-order"
+                data-url="{% url 'orders:cancel_order' o.id %}"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                class="btn btn-sm btn-outline-danger js-delete-order"
+                data-url="{% url 'orders:delete_order' o.id %}"
+              >
+                Delete
+              </button>
+            </td>
+          </tr>
+        {% empty %}
+          <tr>
+            <td colspan="7" class="text-center py-4 text-muted">No orders match this status.</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h2 class="h6 card-title">Live Order JSON Inspector</h2>
+    <pre id="order-json-preview" class="order-json-box mb-0">Click "JSON", "Cancel", or "Delete" on any order row to inspect the response.</pre>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+  <script src="{% static 'js/orders.js' %}"></script>
+{% endblock %}

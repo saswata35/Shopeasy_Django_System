@@ -1,0 +1,46 @@
+﻿{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Login - ShopEasy{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'css/accounts.css' %}" />
+{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6 col-lg-5">
+    <div class="card shadow-sm account-card">
+      <div class="card-body p-4">
+        <h1 class="h4 mb-3">Sign In to ShopEasy</h1>
+
+        {% if messages %}
+          {% for message in messages %}
+            <div class="alert alert-{{ message.tags|default:'info' }} py-2 small">{{ message }}</div>
+          {% endfor %}
+        {% endif %}
+
+        <form method="post">
+          {% csrf_token %}
+          <div class="mb-3">
+            <label for="id_username" class="form-label">Username</label>
+            <input id="id_username" type="text" name="username" class="form-control" required />
+          </div>
+          <div class="mb-3">
+            <label for="id_password" class="form-label">Password</label>
+            <input id="id_password" type="password" name="password" class="form-control" required />
+          </div>
+          <div class="d-grid">
+            <button type="submit" class="btn btn-primary">Login</button>
+          </div>
+        </form>
+
+        <hr class="my-3" />
+        <p class="small text-muted mb-0">
+          Need an account? <a href="{{ register_url }}">Register here</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

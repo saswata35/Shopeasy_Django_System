@@ -1,0 +1,68 @@
+﻿/* Auth forms, profile header banner, session status indicators, and JSON debug panel. */
+.account-auth-wrapper {
+  padding-top: 1rem;
+  padding-bottom: 2rem;
+}
+
+.account-card {
+  background: var(--se-surface);
+  border: 1px solid var(--se-border);
+  border-radius: var(--se-radius);
+  box-shadow: var(--se-shadow-sm);
+}
+
+.account-card:hover {
+  box-shadow: var(--se-shadow-md);
+}
+
+.account-banner {
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+  color: #ffffff;
+  border-radius: var(--se-radius);
+  padding: 1.5rem 1.75rem;
+  margin-bottom: 1.5rem;
+  box-shadow: var(--se-shadow-md);
+}
+
+.account-banner .text-muted {
+  color: #cbd5e1 !important;
+}
+
+.account-avatar {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #ffffff;
+}
+
+.account-meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.account-meta-row:last-child {
+  border-bottom: 0;
+}
+
+.account-json-box {
+  background-color: #0f172a;
+  color: #e2e8f0;
+  border: 1px solid #1e293b;
+  border-radius: 0.65rem;
+  padding: 1rem 1.15rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  max-height: 260px;
+  overflow: auto;
+}
