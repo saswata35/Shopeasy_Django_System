@@ -80,7 +80,7 @@ shopeasy/
 │       └── profile.html
 └── static/
     ├── css/
-    │   ├── style.css
+    │   ├── styles.css
     │   ├── products.css
     │   ├── orders.css
     │   └── accounts.css
